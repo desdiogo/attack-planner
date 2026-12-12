@@ -283,4 +283,42 @@ Pure calculation functions can be checked in the console with hand-made data bef
 - jsDelivr is for testing on ZZ1 only. It caches `@main`: load a commit hash (`@<sha>`) or purge `https://purge.jsdelivr.net/gh/desdiogo/attack-planner@main/script.js`.
 - Reading troops of many villages needs a **Premium Account** (Troops overview). The description must say so, and say what works without it.
 - Script Library description (pt-BR) must say clearly: **the script calculates the departure times and opens a pre-filled rally point when the player clicks; the player sends each attack.**
-- Test-only code and the `release` branch follow the same process as Scavenge Commander (`CLAUDE.md` sections 13.1 and 13.2 there): mark test-only code with `// test-only: begin` / `// test-only: end` or a trailing `// test-only`, and remove it on the `release` branch before submitting.
+
+### 15.1 Test-only code
+
+- `main` may keep helpers that exist only for testing on ZZ1 (console helpers, fake data, shorter timings).
+- Every piece of test-only code is marked, so it can be removed mechanically:
+  - a block between `// test-only: begin` and `// test-only: end`, or
+  - a single line ending with `// test-only`.
+- New test-only code must use the same markers. Code outside the markers must keep working when they are removed (no references to removed names).
+- List every test-only helper here as it is added, with what it does:
+  - _(none yet)_
+
+### 15.2 Submitting a version (branch `release`)
+
+`main` is the development branch (loaded through jsDelivr on ZZ1). The code sent to the Script Library comes from the `release` branch, which is `main` without the test-only code.
+
+First submission:
+
+1. Finish the ZZ1 checklist (section 13) on `main`.
+2. Bump the version on `main`: `chore(release): vX.Y.Z` (header + `VERSION`).
+3. Create the branch: `git switch -c release`.
+4. Remove the test-only code:
+   ```sh
+   sed -i -e '/\/\/ test-only: begin/,/\/\/ test-only: end/d' -e '/\/\/ test-only$/d' script.js
+   ```
+5. Check it:
+   - `grep -n "test-only" script.js` finds nothing. Also grep for the names of the helpers listed in 15.1: nothing found.
+   - `node --check script.js` passes.
+   - Load it once on ZZ1 (jsDelivr `@<release commit sha>`): panel opens, Calculate builds a plan, one **Open rally point** link opens a pre-filled rally point, no console errors.
+6. Commit: `chore(release): remove test-only code`.
+7. Tag it: `git tag vX.Y.Z` (on `release`).
+8. Paste the contents of `script.js` from `release` into the Script Library submission, with the pt-BR description (above).
+9. Push `main`, `release` and the tag only when the user asks.
+
+Later versions:
+
+1. Work and test on `main`, then bump the version there.
+2. `git switch release && git merge main`. The earlier removal stays applied. A conflict only happens if test-only code changed on `main`: keep the `main` side.
+3. Always run step 4 again (new test-only code may have come in with the merge) and commit if anything changed.
+4. Run step 5, tag, and submit the update.
