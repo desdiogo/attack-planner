@@ -900,6 +900,10 @@
 
   const App = {
     root: null,
+    // "Next departure" box: row shown (undefined = rebuild), its countdown element and text.
+    nextShown: undefined,
+    nextCountdown: null,
+    nextText: null,
 
     find: function (selector) {
       return App.root ? App.root.querySelector(selector) : null;
@@ -1090,6 +1094,7 @@
       s.plan = null;
       App.setHtml('.ap-next', App.nextHtml(null));
       App.setHtml('.ap-plan-body', App.planBodyHtml());
+      App.bindPlanRows();
     },
 
     setMessage: function (type, text) {
@@ -1165,6 +1170,7 @@
         '<h4>' + esc(t('planSection')) + '</h4>' +
         '<div class="ap-plan-body">' + App.planBodyHtml() + '</div>';
       App.renderMessage();
+      App.bindPlanRows();
     },
 
     renderMessage: function () {
@@ -1256,8 +1262,31 @@
         App.placeLinkHtml(row);
     },
 
+    /**
+     * The box (and its link) is rebuilt only when the next row changes, so a click
+     * on "Open rally point" is never lost; each tick only updates the countdown text.
+     */
     renderNext: function (row, now) {
-      App.setHtml('.ap-next', App.nextHtml(row, now));
+      if (row !== App.nextShown) {
+        App.nextShown = row;
+        const box = App.setHtml('.ap-next', App.nextHtml(row, now));
+        App.nextCountdown = box ? box.querySelector('.ap-countdown') : null;
+        App.nextText = App.nextCountdown ? App.nextCountdown.textContent : null;
+        return;
+      }
+      if (!row || !App.nextCountdown) return;
+      const text = Core.formatDuration(Core.countdownSeconds(row.departureMs, now));
+      if (text !== App.nextText) {
+        App.nextText = text;
+        App.nextCountdown.textContent = text;
+      }
+    },
+
+    /** After the plan table is (re)drawn: force the next departure box to be rebuilt. */
+    bindPlanRows: function () {
+      App.nextShown = undefined;
+      App.nextCountdown = null;
+      App.nextText = null;
     },
 
     placeLinkHtml: function (row) {
