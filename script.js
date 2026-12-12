@@ -814,6 +814,7 @@
       if (!plan) return;
       const now = Clock.now();
       let next = null;
+      let missed = 0;
       plan.rows.forEach(function (row) {
         const state = Core.rowState(row.departureMs, now);
         if (!next && state !== ROW_MISSED) next = row;
@@ -826,9 +827,11 @@
           row.alertedGo = true;
           Alerts.notify('bannerGo', 'titleGo', row, now);
         }
+        if (state === ROW_MISSED) missed++;
         App.renderRowTick(row, state, now);
       });
       App.renderNext(next, now);
+      App.renderMissed(missed);
     },
 
     notify: function (bannerKey, titleKey, row, now) {
@@ -1282,11 +1285,24 @@
       }
     },
 
-    /** After the plan table is (re)drawn: force the next departure box to be rebuilt. */
+    renderMissed: function (count) {
+      const plan = App.state.plan;
+      if (!plan || count === plan.missedShown) return;
+      plan.missedShown = count;
+      const el = App.find('.ap-missed-note');
+      if (!el) return;
+      el.textContent = count ? t('missedCount', { count: count }) : '';
+      setVisible(el, count > 0);
+    },
+
+    /** After the plan table is (re)drawn: force a full refresh. */
     bindPlanRows: function () {
       App.nextShown = undefined;
       App.nextCountdown = null;
       App.nextText = null;
+      const plan = App.state.plan;
+      if (!plan) return;
+      plan.missedShown = undefined;
     },
 
     placeLinkHtml: function (row) {
@@ -1301,10 +1317,7 @@
       const s = App.state;
       const plan = s.plan;
       if (!plan) return '<p class="ap-muted">' + esc(t(s.planStale ? 'planStale' : 'planEmpty')) + '</p>';
-      const now = Clock.now();
       const notes = [];
-      const missed = plan.rows.filter(function (r) { return Core.rowState(r.departureMs, now) === ROW_MISSED; }).length;
-      if (missed) notes.push(t('missedCount', { count: missed }));
       plan.closePairs.forEach(function (p) {
         notes.push(t('closePair', {
           a: p.a.name, b: p.b.name,
@@ -1331,7 +1344,9 @@
           '<td>' + App.placeLinkHtml(row) + '</td>' +
         '</tr>';
       }).join('');
-      return notes.map(function (n) { return '<p class="ap-note">' + esc(n) + '</p>'; }).join('') +
+      // The missed-departures note is filled in by the tick (renderMissed).
+      return '<p class="ap-note ap-missed-note" style="display:none"></p>' +
+        notes.map(function (n) { return '<p class="ap-note">' + esc(n) + '</p>'; }).join('') +
         (plan.rows.length
           ? '<div class="ap-scroll" tabindex="0"><table class="vis ap-table ap-plan"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>'
           : '');
