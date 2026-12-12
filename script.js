@@ -118,6 +118,7 @@
       shortcut_all: 'Tudo',
       shortcut_custom: 'Personalizado',
       shortcutHelp: 'Os atalhos só preenchem as tropas. Nada é enviado.',
+      slowUnitsHelp: 'Com aríete ou catapulta (como no Full ofensivo e no Tudo), a aldeia anda na velocidade deles e o ataque sai mais cedo.',
       sendKnight: 'Enviar paladino',
       sendSnob: 'Enviar nobres',
       playerChoiceHelp: 'Só você decide: os atalhos não mudam estas caixas.',
@@ -191,6 +192,7 @@
       shortcut_all: 'All',
       shortcut_custom: 'Custom',
       shortcutHelp: 'Shortcuts only fill in the troops. Nothing is sent.',
+      slowUnitsHelp: 'With rams or catapults (as in Full offensive and All), the village moves at their speed and the attack leaves earlier.',
       sendKnight: 'Send paladin',
       sendSnob: 'Send noblemen',
       playerChoiceHelp: 'Your call only: shortcuts never change these boxes.',
@@ -1251,6 +1253,7 @@
       return '<h4>' + esc(t('villagesSection')) + '</h4>' +
         (s.noPremium ? '<div class="ap-message ap-message-info">' + esc(t('noPremium')) + '</div>' : '') +
         '<div class="ap-shortcuts">' + esc(t('shortcuts')) + ': ' + shortcuts + ' <span class="ap-muted">' + esc(t('shortcutHelp')) + '</span></div>' +
+        '<div class="ap-muted ap-slow-help">' + esc(t('slowUnitsHelp')) + '</div>' +
         (choices ? '<div class="ap-choices">' + choices + ' <span class="ap-muted">' + esc(t('playerChoiceHelp')) + '</span></div>' : '') +
         '<div class="ap-scroll" tabindex="0"><table class="vis ap-table ap-villages"><thead>' + head + '</thead><tbody>' +
           useRow + reserveRow + rows +
