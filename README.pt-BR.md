@@ -36,7 +36,6 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 - Não envia nada sozinho. Você clica em **Atacar** e **Confirmar** na tela do jogo.
 - Não clica, não abre a praça, não abre abas e não recarrega a página por conta própria.
 - Não tem botão de "enviar todos". Um clique abre uma praça.
-- Não envia nobres.
 - Não usa Pontos Premium.
 - Não toca sons.
 
@@ -93,13 +92,20 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 |---|---|
 | **Full ofensivo** | Bárbaro, Explorador, Cavalaria leve, Arqueiro a cavalo, Aríete, Catapulta |
 | **Full defensivo** | Lanceiro, Espadachim, Arqueiro, Cavalaria pesada |
-| **Tudo** | Todas as unidades, menos o paladino e o nobre |
+| **Tudo** | Todas as unidades |
 | **Personalizado** | As unidades que você marcar |
 
 - **Reserva:** quantas unidades de cada tipo ficam em casa em todas as aldeias.
-- O paladino nunca entra num atalho. Você pode marcá-lo em **Personalizado**.
-- Nobres nunca são enviados.
 - Arqueiros e arqueiros a cavalo só aparecem nos mundos que têm essas unidades.
+- A milícia não ataca, então não aparece na lista.
+
+**Paladino e nobres: quem decide é você.** Eles têm duas caixas próprias, **Enviar paladino** e **Enviar nobres**:
+
+- Marcada: o paladino e os nobres que a aldeia tem em casa entram no ataque e aparecem preenchidos na praça. Desmarcada: ficam em casa.
+- Os atalhos nunca mudam essas duas caixas. Só o seu clique muda.
+- Elas começam **desmarcadas**, para ninguém mandar sem querer na primeira vez. Depois, a sua escolha fica salva como as outras configurações.
+- A reserva também vale para eles. Por exemplo, reserva 1 de nobre deixa um nobre em casa.
+- **Com nobre, o ataque sai bem mais cedo:** o nobre é a unidade mais lenta, então o tempo de viagem dessa aldeia segue a velocidade dele. O mesmo vale para o paladino quando ele é a unidade mais lenta.
 
 ### Plano
 
@@ -131,7 +137,7 @@ Montado quando você clica em **Calcular**. Ordenado pelo horário de saída:
 Para cada aldeia incluída:
 
 1. **Tropas a enviar** = tropas da linha − reserva, só para as unidades marcadas.
-2. **Unidade mais lenta:** a unidade com tropas cuja velocidade (minutos por campo) é a maior.
+2. **Unidade mais lenta:** a unidade com tropas cuja velocidade (minutos por campo) é a maior. Com nobre, é sempre o nobre.
 3. **Distância** = `sqrt(dx² + dy²)` entre a aldeia e o alvo.
 4. **Tempo de viagem** = distância × minutos por campo da unidade mais lenta, arredondado para segundos inteiros.
 5. **Saída** = chegada − tempo de viagem.

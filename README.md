@@ -36,7 +36,6 @@ An attack planner for **Tribal Wars**. You pick the source villages, the troops 
 - Send anything by itself. You click **Attack** and **Confirm** on the game screen.
 - Click, open the rally point, open tabs or reload the page on its own.
 - Have a "send all" button. One click opens one rally point.
-- Send noblemen.
 - Use Premium Points.
 - Play sounds.
 
@@ -93,13 +92,20 @@ The shortcuts fill **every** village at once:
 |---|---|
 | **Full offensive** | Axeman, Scout, Light cavalry, Mounted archer, Ram, Catapult |
 | **Full defensive** | Spear fighter, Swordsman, Archer, Heavy cavalry |
-| **All** | Every unit except the paladin and the nobleman |
+| **All** | Every unit |
 | **Custom** | The units you tick |
 
 - **Reserve:** how many of each unit stay home in every village.
-- The paladin is never in a shortcut. You can tick it in **Custom**.
-- Noblemen are never sent.
 - Archers and mounted archers only appear on worlds that have them.
+- The militia can't attack, so it is not listed.
+
+**Paladin and noblemen: your call.** They have two boxes of their own, **Send paladin** and **Send noblemen**:
+
+- Ticked: the paladin and the noblemen a village has at home go in the attack and are pre-filled on the rally point. Unticked: they stay home.
+- The shortcuts never change these two boxes. Only your click does.
+- They start **unticked**, so nobody sends them by accident the first time. After that, your choice is saved like the other settings.
+- The reserve works for them too. For example, a nobleman reserve of 1 keeps one nobleman home.
+- **With a nobleman, the attack leaves much earlier:** the nobleman is the slowest unit, so the travel time of that village follows his speed. The same goes for the paladin when he is the slowest unit.
 
 ### Plan
 
@@ -131,7 +137,7 @@ Built when you click **Calculate**. Sorted by departure time:
 For each included village:
 
 1. **Troops to send** = troops in the row − reserve, only for the ticked units.
-2. **Slowest unit:** the unit with troops whose speed (minutes per field) is the highest.
+2. **Slowest unit:** the unit with troops whose speed (minutes per field) is the highest. With a nobleman, it is always the nobleman.
 3. **Distance** = `sqrt(dx² + dy²)` between the village and the target.
 4. **Travel time** = distance × minutes per field of the slowest unit, rounded to whole seconds.
 5. **Departure** = arrival − travel time.
