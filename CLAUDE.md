@@ -34,13 +34,11 @@ script.js           # THE deliverable — single file, no build step
 README.md           # English README
 README.pt-BR.md     # Portuguese (Brazil) README
 CLAUDE.md           # this file
-.gitignore          # reference scripts (*_original.js) and IDE settings
+.gitignore          # IDE settings
 ```
 
 - `script.js` is a single, self-contained, hand-written file. No bundler, no transpiler, no npm dependencies.
 - Keep the README files in sync: any feature/usage change goes into **both** `README.md` and `README.pt-BR.md`.
-- Reference scripts read to understand the game (e.g. a local copy of another planner) are **never committed**. Save them as `<name>_original.js` (already in `.gitignore`), or add their name to `.gitignore` before saving them in the folder.
-
 ## 3. Hard rules (approval requirements — never break these)
 
 1. **Nothing automatic.** The script **never sends troops and never clicks**. No `setTimeout`/`setInterval`/event/observer may send, click, submit, open the rally point, open a tab or reload anything. Timers only update countdowns and notices.
