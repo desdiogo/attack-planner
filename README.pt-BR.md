@@ -1,0 +1,163 @@
+# Attack Planner
+
+*[Read in English](README.md)*
+
+Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem, as tropas são preenchidas a partir do jogo, e você informa o alvo e o horário de chegada. O script mostra quando cada aldeia precisa sair, com um cronômetro. **Na hora, você clica no link da linha, a praça de reunião abre preenchida, e você mesmo clica em Atacar e Confirmar.** Nada é enviado sozinho.
+
+> **Situação:** em desenvolvimento. Ainda não está na Biblioteca de Scripts. Nome provisório.
+
+## Sumário
+
+- [O que o script faz e o que não faz](#o-que-o-script-faz-e-o-que-não-faz)
+- [Instalação](#instalação)
+- [Uso rápido](#uso-rápido)
+- [O painel, parte por parte](#o-painel-parte-por-parte)
+  - [Próxima saída](#próxima-saída)
+  - [Alvo e horário de chegada](#alvo-e-horário-de-chegada)
+  - [Aldeias e tropas](#aldeias-e-tropas)
+  - [Plano](#plano)
+  - [Cronômetro e avisos](#cronômetro-e-avisos)
+- [Como o cálculo funciona](#como-o-cálculo-funciona)
+- [Jogo limpo](#jogo-limpo)
+- [Idiomas](#idiomas)
+- [Desenvolvimento](#desenvolvimento)
+
+## O que o script faz e o que não faz
+
+**Faz:**
+- Lê as tropas em casa de **todas as aldeias** de um grupo, inclusive quando elas ocupam várias páginas.
+- Calcula o horário de saída de cada aldeia para que todos os ataques cheguem no horário escolhido.
+- Mostra o plano ordenado pela saída, com um cronômetro por linha e a próxima saída no topo.
+- Avisa quando uma saída está perto, no painel e no título da aba.
+- Abre a praça de reunião preenchida quando você clica no link da linha.
+
+**Não faz:**
+- Não envia nada sozinho. Você clica em **Atacar** e **Confirmar** na tela do jogo.
+- Não clica, não abre a praça, não abre abas e não recarrega a página por conta própria.
+- Não tem botão de "enviar todos". Um clique abre uma praça.
+- Não envia nobres.
+- Não usa Pontos Premium.
+- Não toca sons.
+
+**Requisito:** para ler as tropas de várias aldeias, o script usa a **visualização de Tropas**, que exige **Conta Premium**. Sem ela, você pode digitar as tropas de cada aldeia.
+
+## Instalação
+
+**Nos mundos normais:** instale pela **Biblioteca de Scripts** do jogo depois que ele for aprovado. Os scripts da Biblioteca ficam hospedados no próprio jogo, e scripts hospedados fora dela não são aceitos.
+
+**Para testar no mundo beta (ZZ1, `zz1.tribalwars.works`):** até a aprovação, dá para carregar pelo CDN na barra de acesso rápido:
+
+1. No jogo, abra a configuração da **barra de acesso rápido** e adicione um item.
+2. Preencha os campos:
+   - **Nome:** `Attack Planner`, ou o nome que você quiser.
+   - **URL alvo:**
+     ```
+     javascript:$.getScript('https://cdn.jsdelivr.net/gh/desdiogo/attack-planner@main/script.js');
+     ```
+   - **Imagem:** pode deixar vazio.
+   - **Abrir em nova aba/janela:** deixe **desmarcado**.
+3. Salve.
+
+**Versão fixa (sem cache):** o `@main` pode ficar em cache por até 12 horas. Para usar sempre uma versão exata, troque `@main` pelo hash de um commit ou por uma tag de versão (`@v1.0.0`). Esses links nunca mudam de conteúdo.
+
+**Regras do jogo:** nos mundos normais, use apenas scripts aprovados na Biblioteca de Scripts. O link do CDN acima serve só para testar no servidor beta.
+
+## Uso rápido
+
+1. Clique no item da barra de acesso rápido. O painel abre no topo da página. Se você estiver na página de informações da aldeia alvo, o alvo já vem preenchido.
+2. Informe a coordenada do alvo e o **horário de chegada** (horário do servidor).
+3. Confira as aldeias e as tropas. Use **Full ofensivo**, **Full defensivo**, **Tudo** ou **Personalizado** e ajuste a reserva.
+4. Clique em **Calcular**. O plano aparece. Nada foi enviado.
+5. Quando o cronômetro de uma aldeia chegar a zero, clique em **Abrir praça** na linha dela e depois em **Atacar** e **Confirmar** no jogo.
+
+## O painel, parte por parte
+
+### Próxima saída
+
+No topo do painel: a próxima aldeia que precisa sair, com um cronômetro grande e o horário de saída.
+
+### Alvo e horário de chegada
+
+- **Alvo:** coordenada `xxx|yyy`. Vem preenchida quando o script roda na página de informações da aldeia alvo.
+- **Chegada:** data e hora no **horário do servidor**. Os milissegundos são opcionais.
+- Uma coordenada ou data errada mostra um erro embaixo do campo, e o plano não é montado.
+
+### Aldeias e tropas
+
+Uma linha por aldeia do grupo selecionado, com uma caixa para incluir ou excluir a aldeia e um campo por unidade, já preenchido com as tropas em casa. Você pode mudar qualquer número.
+
+Os atalhos preenchem **todas** as aldeias de uma vez:
+
+| Atalho | Unidades |
+|---|---|
+| **Full ofensivo** | Bárbaro, Explorador, Cavalaria leve, Arqueiro a cavalo, Aríete, Catapulta |
+| **Full defensivo** | Lanceiro, Espadachim, Arqueiro, Cavalaria pesada |
+| **Tudo** | Todas as unidades, menos o paladino e o nobre |
+| **Personalizado** | As unidades que você marcar |
+
+- **Reserva:** quantas unidades de cada tipo ficam em casa em todas as aldeias.
+- O paladino nunca entra num atalho. Você pode marcá-lo em **Personalizado**.
+- Nobres nunca são enviados.
+- Arqueiros e arqueiros a cavalo só aparecem nos mundos que têm essas unidades.
+
+### Plano
+
+Montado quando você clica em **Calcular**. Ordenado pelo horário de saída:
+
+| Coluna | Significado |
+|---|---|
+| Aldeia | Aldeia de origem. |
+| Tropas | O que vai ser enviado. |
+| Unidade mais lenta | A unidade que define a velocidade. |
+| Tempo de viagem | Quanto tempo o ataque leva para chegar. |
+| Saída | Horário do servidor em que você precisa enviar. |
+| Cronômetro | Tempo que falta até a saída. |
+| Abrir praça | Abre a praça de reunião dessa aldeia, preenchida com o alvo e as tropas. |
+
+- **Perdida:** uma saída que já passou fica marcada como perdida. Ela não chega mais no horário.
+- **Saídas próximas:** quando duas saídas ficam a poucos segundos uma da outra, um aviso pede para você abrir as abas antes.
+- Se você mudar qualquer coisa depois de calcular, o plano some até você clicar em **Calcular** de novo.
+
+### Cronômetro e avisos
+
+- Poucos segundos antes de uma saída, a linha fica destacada e aparece um aviso no painel e no título da aba.
+- Na hora da saída, o aviso diz que é hora de sair.
+- Os avisos **só informam**. Eles nunca clicam, abrem ou enviam nada. Sem som.
+- A aba precisa ficar aberta para o cronômetro funcionar.
+
+## Como o cálculo funciona
+
+Para cada aldeia incluída:
+
+1. **Tropas a enviar** = tropas da linha − reserva, só para as unidades marcadas.
+2. **Unidade mais lenta:** a unidade com tropas cuja velocidade (minutos por campo) é a maior.
+3. **Distância** = `sqrt(dx² + dy²)` entre a aldeia e o alvo.
+4. **Tempo de viagem** = distância × minutos por campo da unidade mais lenta, arredondado para segundos inteiros.
+5. **Saída** = chegada − tempo de viagem.
+
+As velocidades das unidades vêm dos dados do mundo, então o cálculo funciona em qualquer velocidade de mundo. O relógio usado é o do servidor.
+
+## Jogo limpo
+
+- Todo ataque é enviado por você, na tela do jogo. Nenhum timer, loop ou evento envia, clica, abre ou recarrega nada.
+- Um clique abre uma praça de reunião preenchida.
+- As requisições ao jogo têm pelo menos **200 ms** entre si (no máximo 5 por segundo). Os dados do mundo são pedidos no máximo uma vez por hora e ficam em cache.
+- Sem bibliotecas ou arquivos externos.
+- As configurações ficam só no seu navegador (`localStorage`, chave `attackPlanner_v1`).
+
+## Idiomas
+
+| Idioma | Código |
+|---|---|
+| Português (Brasil) | `pt-BR` |
+| English | `en` |
+
+O idioma é escolhido assim:
+1. a sua escolha no seletor **Idioma** do painel, se você fez uma;
+2. senão, português se o servidor for o brasileiro;
+3. senão, o idioma do navegador;
+4. senão, inglês.
+
+## Desenvolvimento
+
+Veja o [`CLAUDE.md`](CLAUDE.md) para a especificação completa, as regras e a lista de testes.
