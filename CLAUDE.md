@@ -171,7 +171,7 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
 ### 6.5 Settings
 
 - Persist in `localStorage` under `attackPlanner_v1`: shortcut/units, reserve, language. Wrap every read/write in `try/catch`. Store a `version` field for later migrations.
-- The plan itself (target, arrival, rows) may be saved so a page reload keeps it. Decide when implementing and document it here.
+- The plan itself (target, arrival, rows) is **not** saved in 1.0.0: a page reload means Calculate again.
 
 ## 7. Constants
 
@@ -194,6 +194,7 @@ Initial constants:
 | `MS_PER_SECOND` | `1000` | Time unit. |
 | `SECONDS_PER_MINUTE` | `60` | Time unit. |
 | `SECONDS_PER_HOUR` | `3600` | Time unit. |
+| `DECIMAL_RADIX` | `10` | Numbers read from the page are base 10. |
 | `MIN_REQUEST_GAP_MS` | `200` | Minimum gap between requests (never more than ~5 per second). |
 | `WORLD_DATA_TTL_MS` | `SECONDS_PER_HOUR * MS_PER_SECOND` | World data cache (Script Library: at most once per hour). May be longer, never shorter. |
 | `TIMER_TICK_MS` | `250` | Countdown refresh (display only). |
