@@ -39,7 +39,7 @@ An attack planner for **Tribal Wars**. You pick the source villages, the troops 
 - Use Premium Points.
 - Play sounds.
 
-**Requirements:** reading the troops of many villages uses the **Troops overview**, which needs a **Premium Account**. Without it, you can type the troops of each village.
+**Requirements:** reading the troops of many villages uses the **Troops overview**, which needs a **Premium Account**. Without it, only the current village is listed and you type its troops.
 
 ## Installation
 

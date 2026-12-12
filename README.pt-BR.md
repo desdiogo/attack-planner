@@ -39,7 +39,7 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 - Não usa Pontos Premium.
 - Não toca sons.
 
-**Requisito:** para ler as tropas de várias aldeias, o script usa a **visualização de Tropas**, que exige **Conta Premium**. Sem ela, você pode digitar as tropas de cada aldeia.
+**Requisito:** para ler as tropas de várias aldeias, o script usa a **visualização de Tropas**, que exige **Conta Premium**. Sem ela, só a aldeia atual aparece e você digita as tropas dela.
 
 ## Instalação
 
