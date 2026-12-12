@@ -507,8 +507,12 @@
 
       const villages = [];
       const seen = {};
-      const rows = table.tBodies.length ? table.tBodies[0].rows : table.rows;
-      Array.prototype.forEach.call(rows, function (row) {
+      // The overview may have one <tbody> per village: read the rows of all of them
+      // (but not the rows of tables nested inside a cell).
+      const rows = Array.prototype.filter.call(table.querySelectorAll('tr'), function (row) {
+        return row.closest('table') === table;
+      });
+      rows.forEach(function (row) {
         if (row === headerRow) return;
         const id = Parser.villageIdFromRow(row);
         if (!id || seen[id]) return;
