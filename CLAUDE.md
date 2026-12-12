@@ -143,7 +143,7 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
   - **All**: every unit (the paladin/noble boxes keep their own state)
   - **Custom**: the player ticks the units
 - **Send paladin** and **Send noblemen**: two boxes of their own (`PLAYER_CHOICE_UNITS`).
-  - Shortcuts never change them. They only change when the player clicks them (the paladin/noble column of the **Use** row is the same box).
+  - Shortcuts never change them. They only change when the player clicks them (the paladin/noble checkbox under the unit icons, in the row without a label, is the same box).
   - The choice is saved with the other settings.
   - Default: **unticked**, so nobody sends them by accident the first time. After that, the player's choice holds.
 - When the paladin or the noble is the slowest unit of a row, travel time and departure use its speed. With a noble, the attack leaves much earlier.

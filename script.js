@@ -1214,7 +1214,9 @@
 
       const head = '<tr><th>' + esc(t('include')) + '</th><th>' + esc(t('village')) + '</th>' +
         units.map(function (u) { return '<th class="ap-center">' + unitIcon(u) + '</th>'; }).join('') + '</tr>';
-      const useRow = '<tr><th colspan="2">' + esc(t('use')) + '</th>' +
+      // No visible label: the checkboxes under the unit icons speak for themselves
+      // (screen readers still get "Use <unit>" from aria-label).
+      const useRow = '<tr><th colspan="2"></th>' +
         units.map(function (u) {
           return '<td class="ap-center"><input type="checkbox" class="ap-unit-enabled" data-unit="' + esc(u) + '"' +
             (s.settings.enabled[u] ? ' checked' : '') + ' aria-label="' + esc(t('use') + ' ' + unitName(u)) + '"></td>';
