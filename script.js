@@ -444,6 +444,11 @@
         pad(Math.floor((total % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE)) + ':' + pad(total % SECONDS_PER_MINUTE);
     },
 
+    /** Whole seconds left, rounded up, so 0 shows only when the departure is due. */
+    countdownSeconds: function (departureMs, nowMs) {
+      return Math.max(0, Math.ceil((departureMs - nowMs) / MS_PER_SECOND));
+    },
+
     /** Row state at `nowMs`. */
     rowState: function (departureMs, nowMs) {
       if (nowMs > departureMs + DEPARTURE_GRACE_MS) return ROW_MISSED;
@@ -1243,7 +1248,7 @@
       if (!row) return '<strong>' + esc(t('nextDeparture')) + ':</strong> <span class="ap-muted">' + esc(t('noNextDeparture')) + '</span>';
       return '<strong>' + esc(t('nextDeparture')) + ':</strong> ' + villageLabel(row.name, row.coord) +
         ' — ' + esc(Clock.format(row.departureMs)) +
-        ' <span class="ap-countdown">' + esc(Core.formatDuration((row.departureMs - now) / MS_PER_SECOND)) + '</span> ' +
+        ' <span class="ap-countdown">' + esc(Core.formatDuration(Core.countdownSeconds(row.departureMs, now))) + '</span> ' +
         App.placeLinkHtml(row);
     },
 
@@ -1310,7 +1315,7 @@
         cell.textContent = t('state_' + state);
       } else {
         const label = t('state_' + state);
-        cell.textContent = Core.formatDuration((row.departureMs - now) / MS_PER_SECOND) + (label ? ' — ' + label : '');
+        cell.textContent = Core.formatDuration(Core.countdownSeconds(row.departureMs, now)) + (label ? ' — ' + label : '');
       }
     },
 
