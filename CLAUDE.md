@@ -64,7 +64,7 @@ If a requested change conflicts with these rules, stop and tell the user. Do not
 
 ## 5. How the game works (confirm everything on ZZ1)
 
-Nothing in this section is confirmed yet. Before relying on a name, a parameter or a formula, check it on ZZ1 (live page, DevTools) and update this section. When it is confirmed, move the item to 5.7 with what was seen.
+Nothing in this section is confirmed yet. Before relying on a name, a parameter or a formula, check it on ZZ1 (live page, DevTools) and update this section. The open assumptions are listed in 5.8. When one is confirmed, move it from 5.8 to 5.7 with what was seen.
 
 ### 5.1 Where the script runs
 
@@ -85,6 +85,7 @@ Nothing in this section is confirmed yet. Before relying on a name, a parameter 
 - `/interface.php?func=get_unit_info`: per unit, `speed` (minutes per field), `pop`, etc.
 - `/interface.php?func=get_config`: `speed` (world speed) and `unit_speed`.
 - **Confirm** whether `get_unit_info` speed already includes world and unit speed (compare with the rally point on ZZ1, x8). Write the answer here.
+- 1.0.0 assumes it does and reads only `get_unit_info` (`WorldData.speeds`). If ZZ1 shows otherwise, also read `get_config` (same cache, same once-per-hour rule).
 - Unit list: `game_data.units` (worlds without archers / without paladin).
 
 ### 5.4 Travel time
@@ -114,6 +115,16 @@ departure   = arrival − travelSec
 ### 5.7 Confirmed on ZZ1
 
 _(empty — fill in as things are confirmed)_
+
+### 5.8 Still to verify on ZZ1
+
+Assumptions the code relies on until they are checked. When one is confirmed, move it to 5.7 with what was seen (and fix the code if it was wrong).
+
+- **Rally point link parameters** (5.6): whether the target goes as `target=<villageId>` or as `x=`/`y=`, the unit parameter names (`spear=`, `axe=`…), and whether units with 0 must be sent or left out.
+- **Travel time rounding** (5.4): whether the game rounds the travel time to whole seconds, and how (nearest, up or down). Compare the plan with the arrival on the rally point confirm screen.
+- **`get_unit_info` speed** (5.3): whether `speed` (minutes per field) already includes the world speed and unit speed, or must be divided by `get_config` `speed` × `unit_speed`.
+- **Village info screen** (5.1): the target coordinate is the first table cell in `#content_value` whose whole text is `x|y`, and the target id is the `id` URL param.
+- **Troops overview format** (5.2): the `mode`/`type` that lists the troops at home, how pages work (`page=N`, `page=-1` for all), how the `group` param is kept across pages, and how the unit columns and the village id/name/coordinate are found in each row.
 
 ## 6. Features
 
