@@ -1295,7 +1295,7 @@
       setVisible(el, count > 0);
     },
 
-    /** After the plan table is (re)drawn: force a full refresh. */
+    /** After the plan table is (re)drawn: keep each row's elements, force a full refresh. */
     bindPlanRows: function () {
       App.nextShown = undefined;
       App.nextCountdown = null;
@@ -1303,6 +1303,13 @@
       const plan = App.state.plan;
       if (!plan) return;
       plan.missedShown = undefined;
+      const trs = App.root ? App.root.querySelectorAll('.ap-row') : [];
+      plan.rows.forEach(function (row, i) {
+        row.tr = trs[i] || null;
+        row.cell = row.tr ? row.tr.querySelector('.ap-row-countdown') : null;
+        row.shownState = null;
+        row.shownText = null;
+      });
     },
 
     placeLinkHtml: function (row) {
@@ -1352,18 +1359,21 @@
           : '');
     },
 
+    /** Touches the DOM only when the row's state or shown second changes. */
     renderRowTick: function (row, state, now) {
-      const index = App.state.plan.rows.indexOf(row);
-      const tr = App.find('.ap-row[data-row="' + index + '"]');
-      if (!tr) return;
-      tr.className = 'ap-row ap-row-' + state;
-      const cell = tr.querySelector('.ap-row-countdown');
-      if (!cell) return;
-      if (state === ROW_MISSED || state === ROW_GO) {
-        cell.textContent = t('state_' + state);
-      } else {
-        const label = t('state_' + state);
-        cell.textContent = Core.formatDuration(Core.countdownSeconds(row.departureMs, now)) + (label ? ' — ' + label : '');
+      if (!row.tr) return;
+      if (state !== row.shownState) {
+        row.shownState = state;
+        row.tr.className = 'ap-row ap-row-' + state;
+      }
+      if (!row.cell) return;
+      const label = t('state_' + state);
+      const text = state === ROW_MISSED || state === ROW_GO
+        ? label
+        : Core.formatDuration(Core.countdownSeconds(row.departureMs, now)) + (label ? ' — ' + label : '');
+      if (text !== row.shownText) {
+        row.shownText = text;
+        row.cell.textContent = text;
       }
     },
 
