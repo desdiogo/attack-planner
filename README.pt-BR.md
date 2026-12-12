@@ -96,6 +96,7 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 | **Personalizado** | As unidades que você marcar |
 
 - **Reserva:** quantas unidades de cada tipo ficam em casa em todas as aldeias.
+- **Com aríete ou catapulta, o ataque sai mais cedo.** O **Full ofensivo** e o **Tudo** incluem essas unidades, então a aldeia inteira anda na velocidade do aríete. Para mandar só as tropas rápidas, desmarque aríete e catapulta (**Personalizado**) ou planeje à parte.
 - Arqueiros e arqueiros a cavalo só aparecem nos mundos que têm essas unidades.
 - A milícia não ataca, então não aparece na lista.
 
@@ -137,7 +138,7 @@ Montado quando você clica em **Calcular**. Ordenado pelo horário de saída:
 Para cada aldeia incluída:
 
 1. **Tropas a enviar** = tropas da linha − reserva, só para as unidades marcadas.
-2. **Unidade mais lenta:** a unidade com tropas cuja velocidade (minutos por campo) é a maior. Com nobre, é sempre o nobre.
+2. **Unidade mais lenta:** a unidade com tropas cuja velocidade (minutos por campo) é a maior. Com nobre, é sempre o nobre. Com aríete ou catapulta (e sem nobre), é o aríete ou a catapulta.
 3. **Distância** = `sqrt(dx² + dy²)` entre a aldeia e o alvo.
 4. **Tempo de viagem** = distância × minutos por campo da unidade mais lenta, arredondado para segundos inteiros.
 5. **Saída** = chegada − tempo de viagem.

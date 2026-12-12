@@ -96,6 +96,7 @@ The shortcuts fill **every** village at once:
 | **Custom** | The units you tick |
 
 - **Reserve:** how many of each unit stay home in every village.
+- **With rams or catapults, the attack leaves earlier.** **Full offensive** and **All** include them, so the whole village moves at the ram's speed. To send fast troops on their own, untick rams and catapults (**Custom**) or plan them separately.
 - Archers and mounted archers only appear on worlds that have them.
 - The militia can't attack, so it is not listed.
 
@@ -137,7 +138,7 @@ Built when you click **Calculate**. Sorted by departure time:
 For each included village:
 
 1. **Troops to send** = troops in the row − reserve, only for the ticked units.
-2. **Slowest unit:** the unit with troops whose speed (minutes per field) is the highest. With a nobleman, it is always the nobleman.
+2. **Slowest unit:** the unit with troops whose speed (minutes per field) is the highest. With a nobleman, it is always the nobleman. With rams or catapults (and no nobleman), it is the ram or the catapult.
 3. **Distance** = `sqrt(dx² + dy²)` between the village and the target.
 4. **Travel time** = distance × minutes per field of the slowest unit, rounded to whole seconds.
 5. **Departure** = arrival − travel time.
