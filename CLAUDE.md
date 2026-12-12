@@ -141,7 +141,7 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
   - **Full offensive**: `axe`, `spy`, `light`, `marcher`, `ram`, `catapult`
   - **Full defensive**: `spear`, `sword`, `archer`, `heavy`
   - **All**: every unit (the paladin/noble boxes keep their own state)
-  - **Custom**: the player ticks the units
+  - No **Custom** button: ticking or unticking a unit box by hand is the custom selection, and then no shortcut is highlighted.
 - **Send paladin** and **Send noblemen**: two boxes of their own (`PLAYER_CHOICE_UNITS`).
   - Shortcuts never change them. They only change when the player clicks them (the paladin/noble checkbox under the unit icons, in the row without a label, is the same box).
   - The choice is saved with the other settings.

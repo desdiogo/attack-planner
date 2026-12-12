@@ -66,7 +66,7 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 
 1. Clique no item da barra de acesso rápido. O painel abre no topo da página. Se você estiver na página de informações da aldeia alvo, o alvo já vem preenchido.
 2. Informe a coordenada do alvo e o **horário de chegada** (horário do servidor).
-3. Confira as aldeias e as tropas. Use **Full ofensivo**, **Full defensivo**, **Tudo** ou **Personalizado**. Para mandar menos tropas de uma aldeia, mude os números na linha dela.
+3. Confira as aldeias e as tropas. Use **Full ofensivo**, **Full defensivo** ou **Tudo**, ou marque você mesmo as caixas das unidades. Para mandar menos tropas de uma aldeia, mude os números na linha dela.
 4. Clique em **Calcular**. O plano aparece. Nada foi enviado.
 5. Quando o cronômetro de uma aldeia chegar a zero, clique em **Abrir praça de reunião** na linha dela e depois em **Atacar** e **Confirmar** no jogo.
 
@@ -93,12 +93,13 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 | **Full ofensivo** | Bárbaro, Explorador, Cavalaria leve, Arqueiro a cavalo, Aríete, Catapulta |
 | **Full defensivo** | Lanceiro, Espadachim, Arqueiro, Cavalaria pesada |
 | **Tudo** | Todas as unidades |
-| **Personalizado** | As unidades que você marcar |
+
+Para escolher outras unidades, marque ou desmarque as caixas embaixo dos ícones das unidades. Aí nenhum atalho fica destacado, porque a seleção é sua.
 
 - Cada linha começa com **todas as tropas em casa**, porque o normal é mandar tudo. Para mandar menos de uma aldeia, digite outros números na linha dela.
 - **Os atalhos e Recarregar tropas refazem os números das linhas.** Clicar num atalho ou em **Recarregar tropas** volta todas as linhas para as tropas em casa, e marcar ou desmarcar uma unidade faz o mesmo naquela coluna. O que você digitou ali se perde, então ajuste os números por último.
 - Com muitas aldeias, a tabela rola dentro de uma caixa (cerca de 400 px de altura), e os ícones e as caixas das unidades ficam visíveis no topo.
-- **Com aríete ou catapulta, o ataque sai mais cedo.** O **Full ofensivo** e o **Tudo** incluem essas unidades, então a aldeia inteira anda na velocidade do aríete. Para mandar só as tropas rápidas, desmarque aríete e catapulta (**Personalizado**) ou planeje à parte.
+- **Com aríete ou catapulta, o ataque sai mais cedo.** O **Full ofensivo** e o **Tudo** incluem essas unidades, então a aldeia inteira anda na velocidade do aríete. Para mandar só as tropas rápidas, desmarque as caixas do aríete e da catapulta ou planeje à parte.
 - Arqueiros e arqueiros a cavalo só aparecem nos mundos que têm essas unidades.
 - A milícia não ataca, então não aparece na lista.
 

@@ -66,7 +66,7 @@ An attack planner for **Tribal Wars**. You pick the source villages, the troops 
 
 1. Click the quick bar entry. The panel opens at the top of the page. If you are on the target's village info screen, the target is already filled in.
 2. Type the target coordinate and the **arrival time** (server time).
-3. Check the villages and troops. Use **Full offensive**, **Full defensive**, **All** or **Custom**. To send fewer troops from a village, change the numbers in its row.
+3. Check the villages and troops. Use **Full offensive**, **Full defensive** or **All**, or tick the unit boxes yourself. To send fewer troops from a village, change the numbers in its row.
 4. Click **Calculate**. The plan appears. Nothing has been sent.
 5. When a village's countdown reaches zero, click **Open rally point** on its row, then **Attack** and **Confirm** in the game.
 
@@ -93,12 +93,13 @@ The shortcuts fill **every** village at once:
 | **Full offensive** | Axeman, Scout, Light cavalry, Mounted archer, Ram, Catapult |
 | **Full defensive** | Spear fighter, Swordsman, Archer, Heavy cavalry |
 | **All** | Every unit |
-| **Custom** | The units you tick |
+
+To pick other units, tick or untick the boxes under the unit icons. Then no shortcut stays highlighted, because the selection is yours.
 
 - Each row starts with **all the troops at home**, because the usual goal is to send everything. To send fewer from a village, type other numbers in its row.
 - **Shortcuts and Reload troops refill the rows.** Clicking a shortcut or **Reload troops** puts the troops at home back in every row, and ticking or unticking a unit does the same in that column. What you typed there is lost, so adjust the numbers last.
 - With many villages, the table scrolls inside a box (about 400 px tall), and the unit icons and boxes stay visible at the top.
-- **With rams or catapults, the attack leaves earlier.** **Full offensive** and **All** include them, so the whole village moves at the ram's speed. To send fast troops on their own, untick rams and catapults (**Custom**) or plan them separately.
+- **With rams or catapults, the attack leaves earlier.** **Full offensive** and **All** include them, so the whole village moves at the ram's speed. To send fast troops on their own, untick the ram and catapult boxes or plan them separately.
 - Archers and mounted archers only appear on worlds that have them.
 - The militia can't attack, so it is not listed.
 

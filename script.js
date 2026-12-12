@@ -74,8 +74,8 @@
     defensive: ['spear', 'sword', 'archer', 'heavy'],
     all: null
   };
-  const SHORTCUT_CUSTOM = 'custom';
-  const SHORTCUT_KEYS = ['offensive', 'defensive', 'all', SHORTCUT_CUSTOM];
+  // Ticking unit boxes by hand is the custom selection: then no shortcut is highlighted (null).
+  const SHORTCUT_KEYS = ['offensive', 'defensive', 'all'];
   const DEFAULT_SHORTCUT = 'offensive';
 
   // Coordinates: "500|500". The game shows village names as "Name (500|500) K55".
@@ -116,7 +116,6 @@
       shortcut_offensive: 'Full ofensivo',
       shortcut_defensive: 'Full defensivo',
       shortcut_all: 'Tudo',
-      shortcut_custom: 'Personalizado',
       shortcutHelp: 'Os atalhos só preenchem as tropas. Nada é enviado.',
       rowsResetHelp: 'Atenção: os atalhos, Recarregar tropas e as caixas das unidades refazem os números das linhas com as tropas em casa. O que você digitou nessas colunas se perde.',
       slowUnitsHelp: 'Com aríete ou catapulta (como no Full ofensivo e no Tudo), a aldeia anda na velocidade deles e o ataque sai mais cedo.',
@@ -189,7 +188,6 @@
       shortcut_offensive: 'Full offensive',
       shortcut_defensive: 'Full defensive',
       shortcut_all: 'All',
-      shortcut_custom: 'Custom',
       shortcutHelp: 'Shortcuts only fill in the troops. Nothing is sent.',
       rowsResetHelp: 'Note: shortcuts, Reload troops and the unit boxes refill the rows with the troops at home. What you typed in those columns is lost.',
       slowUnitsHelp: 'With rams or catapults (as in Full offensive and All), the village moves at their speed and the attack leaves earlier.',
@@ -858,7 +856,6 @@
   // ---------------------------------------------------------------------------
 
   function shortcutUnits(key, units) {
-    if (key === SHORTCUT_CUSTOM) return null;
     const list = TROOP_SHORTCUTS[key];
     return units.filter(function (u) {
       if (PLAYER_CHOICE_UNITS.indexOf(u) !== -1) return false;
@@ -878,7 +875,8 @@
   // Saved values are untrusted (older versions, other worlds, hand edits).
   function mergeSettings(base, saved) {
     if (!saved || typeof saved !== 'object') return base;
-    if (SHORTCUT_KEYS.indexOf(saved.shortcut) !== -1) base.shortcut = saved.shortcut;
+    // Older saves may say 'custom' (removed button): treat it as no shortcut highlighted.
+    if ('shortcut' in saved) base.shortcut = SHORTCUT_KEYS.indexOf(saved.shortcut) !== -1 ? saved.shortcut : null;
     Object.keys(base.enabled).forEach(function (u) {
       if (saved.enabled && u in saved.enabled) base.enabled[u] = !!saved.enabled[u];
     });
@@ -1116,12 +1114,10 @@
       const s = App.state;
       s.settings.shortcut = key;
       const chosen = shortcutUnits(key, s.units);
-      if (chosen) {
-        s.units.forEach(function (u) {
-          if (PLAYER_CHOICE_UNITS.indexOf(u) === -1) s.settings.enabled[u] = chosen.indexOf(u) !== -1;
-        });
-        s.villages.forEach(App.fillValues);
-      }
+      s.units.forEach(function (u) {
+        if (PLAYER_CHOICE_UNITS.indexOf(u) === -1) s.settings.enabled[u] = chosen.indexOf(u) !== -1;
+      });
+      s.villages.forEach(App.fillValues);
       App.persist();
       App.invalidatePlan();
       App.render();
@@ -1131,7 +1127,7 @@
       const s = App.state;
       s.settings.enabled[unit] = on;
       // The paladin/noble boxes are separate from the shortcuts.
-      if (PLAYER_CHOICE_UNITS.indexOf(unit) === -1) s.settings.shortcut = SHORTCUT_CUSTOM;
+      if (PLAYER_CHOICE_UNITS.indexOf(unit) === -1) s.settings.shortcut = null;
       s.villages.forEach(function (v) { v.values[unit] = on ? (v.home[unit] || 0) : 0; });
       App.persist();
       App.invalidatePlan();
