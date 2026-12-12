@@ -114,13 +114,13 @@ departure   = arrival − travelSec
 
 ### 5.7 Confirmed on ZZ1
 
-_(empty — fill in as things are confirmed)_
+- **Rally point link, troops** (5.6), 2026-12-12: the "Open rally point" link opens the rally point in a new tab with the troops pre-filled. Unit parameters are the unit codes (`spear=`, `axe=`…), and units with 0 can be left out.
+- **Rally point link, target** (5.6), 2026-12-12: the target comes pre-filled with the right coordinate.
 
 ### 5.8 Still to verify on ZZ1
 
 Assumptions the code relies on until they are checked. When one is confirmed, move it to 5.7 with what was seen (and fix the code if it was wrong).
 
-- **Rally point link parameters** (5.6): whether the target goes as `target=<villageId>` or as `x=`/`y=`, the unit parameter names (`spear=`, `axe=`…), and whether units with 0 must be sent or left out.
 - **Travel time rounding** (5.4): whether the game rounds the travel time to whole seconds, and how (nearest, up or down). Compare the plan with the arrival on the rally point confirm screen.
 - **`get_unit_info` speed** (5.3): whether `speed` (minutes per field) already includes the world speed and unit speed, or must be divided by `get_config` `speed` × `unit_speed`.
 - **Village info screen** (5.1): the target coordinate is the first table cell in `#content_value` whose whole text is `x|y`, and the target id is the `id` URL param.
