@@ -118,6 +118,7 @@
       shortcut_all: 'Tudo',
       shortcut_custom: 'Personalizado',
       shortcutHelp: 'Os atalhos só preenchem as tropas. Nada é enviado.',
+      rowsResetHelp: 'Atenção: os atalhos, Recarregar tropas e as caixas das unidades refazem os números das linhas com as tropas em casa. O que você digitou nessas colunas se perde.',
       slowUnitsHelp: 'Com aríete ou catapulta (como no Full ofensivo e no Tudo), a aldeia anda na velocidade deles e o ataque sai mais cedo.',
       sendKnight: 'Enviar paladino',
       sendSnob: 'Enviar nobres',
@@ -190,6 +191,7 @@
       shortcut_all: 'All',
       shortcut_custom: 'Custom',
       shortcutHelp: 'Shortcuts only fill in the troops. Nothing is sent.',
+      rowsResetHelp: 'Note: shortcuts, Reload troops and the unit boxes refill the rows with the troops at home. What you typed in those columns is lost.',
       slowUnitsHelp: 'With rams or catapults (as in Full offensive and All), the village moves at their speed and the attack leaves earlier.',
       sendKnight: 'Send paladin',
       sendSnob: 'Send noblemen',
@@ -1245,6 +1247,7 @@
         '<div class="ap-shortcuts">' + esc(t('shortcuts')) + ': ' + shortcuts + ' <span class="ap-muted">' + esc(t('shortcutHelp')) + '</span></div>' +
         '<div class="ap-muted ap-slow-help">' + esc(t('slowUnitsHelp')) + '</div>' +
         (choices ? '<div class="ap-choices">' + choices + ' <span class="ap-muted">' + esc(t('playerChoiceHelp')) + '</span></div>' : '') +
+        '<div class="ap-note">' + esc(t('rowsResetHelp')) + '</div>' +
         '<div class="ap-scroll" tabindex="0"><table class="vis ap-table ap-villages"><thead>' + head + '</thead><tbody>' +
           useRow + rows +
         '</tbody></table></div>';
