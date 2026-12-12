@@ -97,6 +97,7 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 
 - Cada linha começa com **todas as tropas em casa**, porque o normal é mandar tudo. Para mandar menos de uma aldeia, digite outros números na linha dela.
 - **Os atalhos e Recarregar tropas refazem os números das linhas.** Clicar num atalho ou em **Recarregar tropas** volta todas as linhas para as tropas em casa, e marcar ou desmarcar uma unidade faz o mesmo naquela coluna. O que você digitou ali se perde, então ajuste os números por último.
+- Com muitas aldeias, a tabela rola dentro de uma caixa (cerca de 400 px de altura), e os ícones e as caixas das unidades ficam visíveis no topo.
 - **Com aríete ou catapulta, o ataque sai mais cedo.** O **Full ofensivo** e o **Tudo** incluem essas unidades, então a aldeia inteira anda na velocidade do aríete. Para mandar só as tropas rápidas, desmarque aríete e catapulta (**Personalizado**) ou planeje à parte.
 - Arqueiros e arqueiros a cavalo só aparecem nos mundos que têm essas unidades.
 - A milícia não ataca, então não aparece na lista.

@@ -97,6 +97,7 @@ The shortcuts fill **every** village at once:
 
 - Each row starts with **all the troops at home**, because the usual goal is to send everything. To send fewer from a village, type other numbers in its row.
 - **Shortcuts and Reload troops refill the rows.** Clicking a shortcut or **Reload troops** puts the troops at home back in every row, and ticking or unticking a unit does the same in that column. What you typed there is lost, so adjust the numbers last.
+- With many villages, the table scrolls inside a box (about 400 px tall), and the unit icons and boxes stay visible at the top.
 - **With rams or catapults, the attack leaves earlier.** **Full offensive** and **All** include them, so the whole village moves at the ram's speed. To send fast troops on their own, untick rams and catapults (**Custom**) or plan them separately.
 - Archers and mounted archers only appear on worlds that have them.
 - The militia can't attack, so it is not listed.

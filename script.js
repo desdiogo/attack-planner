@@ -1218,7 +1218,7 @@
         units.map(function (u) { return '<th class="ap-center">' + unitIcon(u) + '</th>'; }).join('') + '</tr>';
       // No visible label: the checkboxes under the unit icons speak for themselves
       // (screen readers still get "Use <unit>" from aria-label).
-      const useRow = '<tr><th colspan="2"></th>' +
+      const useRow = '<tr><td colspan="2"></td>' +
         units.map(function (u) {
           return '<td class="ap-center"><input type="checkbox" class="ap-unit-enabled" data-unit="' + esc(u) + '"' +
             (s.settings.enabled[u] ? ' checked' : '') + ' aria-label="' + esc(t('use') + ' ' + unitName(u)) + '"></td>';
@@ -1248,8 +1248,9 @@
         '<div class="ap-muted ap-slow-help">' + esc(t('slowUnitsHelp')) + '</div>' +
         (choices ? '<div class="ap-choices">' + choices + ' <span class="ap-muted">' + esc(t('playerChoiceHelp')) + '</span></div>' : '') +
         '<div class="ap-note">' + esc(t('rowsResetHelp')) + '</div>' +
-        '<div class="ap-scroll" tabindex="0"><table class="vis ap-table ap-villages"><thead>' + head + '</thead><tbody>' +
-          useRow + rows +
+        // Icons and unit checkboxes stay visible while the village list scrolls.
+        '<div class="ap-scroll" tabindex="0"><table class="vis ap-table ap-villages"><thead>' + head + useRow + '</thead><tbody>' +
+          rows +
         '</tbody></table></div>';
     },
 
@@ -1468,7 +1469,10 @@
         p + ' .ap-actions { margin: 8px 0; }',
         p + ' .ap-progress { margin-left: 8px; }',
         p + ' .ap-scroll { max-height: 400px; overflow: auto; }',
-        p + ' .ap-scroll thead th { position: sticky; top: 0; z-index: 1; }',
+        p + ' .ap-scroll thead { position: sticky; top: 0; z-index: 1; }',
+        // Fallback only (zero specificity): the game's own th colours win, dark theme included.
+        ':where(' + p + ' .ap-scroll thead th) { background-color: #dfcca6; }',
+        ':where(' + p + ' .ap-scroll thead td) { background-color: #fff5da; }',
         p + ' .ap-excluded td { opacity: .5; }',
         p + ' .ap-troop-cell { white-space: nowrap; margin-right: 6px; }',
         p + ' .ap-troop-cell img { width: 14px; height: 14px; }',
