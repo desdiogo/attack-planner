@@ -299,6 +299,10 @@ Pure calculation functions can be checked in the console with hand-made data bef
 - Docs follow the code: when a commit changes behaviour, update both READMEs in the same commit or in a `docs` commit right after it.
 - Bumping the version (header + `VERSION`) is its own commit: `chore(release): vX.Y.Z`.
 - Only commit or push when the user asks.
+- **After every push**, give the user the jsDelivr link pinned to the pushed commit, to test on ZZ1:
+  ```
+  javascript:$.getScript('https://cdn.jsdelivr.net/gh/desdiogo/attack-planner@<full commit sha>/script.js');
+  ```
 
 ## 15. Release notes
 
