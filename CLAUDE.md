@@ -163,7 +163,7 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
 ### 6.4 Countdown and alerts (inform only)
 
 - One `setInterval` updates the countdowns, the next departure, the row highlight, the banner and the tab title. **Nothing else.**
-- When a departure is less than `ALERT_LEAD_SECONDS` away: highlight the row, show a notice in the panel and in the tab title (e.g. `(!) Sair em 10s — <village>`).
+- When a departure is less than `ALERT_LEAD_SECONDS` away: highlight the row, show a notice in the panel and in the tab title (e.g. `(!) Sair logo — <village>`).
 - At departure time: notice "Time to leave". Restore the original title when the panel is clicked or the notice is dismissed.
 - **No sound.**
 
@@ -197,7 +197,7 @@ Initial constants:
 | `MIN_REQUEST_GAP_MS` | `200` | Minimum gap between requests (never more than ~5 per second). |
 | `WORLD_DATA_TTL_MS` | `SECONDS_PER_HOUR * MS_PER_SECOND` | World data cache (Script Library: at most once per hour). May be longer, never shorter. |
 | `TIMER_TICK_MS` | `250` | Countdown refresh (display only). |
-| `ALERT_LEAD_SECONDS` | `10` | When the "leave soon" notice starts. |
+| `ALERT_LEAD_SECONDS` | `30` | When the "leave soon" notice starts: time to open the rally point, check the troops and reach Confirm. |
 | `CLOSE_GAP_SECONDS` | `10` | Two departures closer than this get a notice. |
 | `MILITIA_UNIT` | `'militia'` | Cannot attack, never listed. |
 | `EXCLUDED_UNITS` | `[MILITIA_UNIT]` | Units left out of every plan. |

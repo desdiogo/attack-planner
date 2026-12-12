@@ -131,7 +131,7 @@ Montado quando você clica em **Calcular**. Ordenado pelo horário de saída:
 
 ### Cronômetro e avisos
 
-- Poucos segundos antes de uma saída, a linha fica destacada e aparece um aviso no painel e no título da aba.
+- **30 segundos** antes de uma saída, a linha fica destacada e aparece um aviso no painel e no título da aba. É a hora de abrir a praça de reunião, conferir as tropas, clicar em **Atacar** e esperar na tela de confirmação.
 - Na hora da saída, o aviso diz que é hora de sair.
 - Os avisos **só informam**. Eles nunca clicam, abrem ou enviam nada. Sem som.
 - A aba precisa ficar aberta para o cronômetro funcionar.

@@ -39,8 +39,9 @@
   const WORLD_DATA_TTL_MS = SECONDS_PER_HOUR * MS_PER_SECOND;
   // Countdown refresh (display only).
   const TIMER_TICK_MS = 250;
-  // The "leave soon" notice starts this many seconds before a departure.
-  const ALERT_LEAD_SECONDS = 10;
+  // The "leave soon" notice starts this many seconds before a departure:
+  // enough time to open the rally point, check the troops and reach Confirm.
+  const ALERT_LEAD_SECONDS = 30;
   // Two departures closer than this get an "open the tabs beforehand" notice.
   const CLOSE_GAP_SECONDS = 10;
   // After the departure time, the row shows "Leave now" for this long, then "Missed".

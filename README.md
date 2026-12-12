@@ -131,7 +131,7 @@ Built when you click **Calculate**. Sorted by departure time:
 
 ### Countdown and alerts
 
-- A few seconds before a departure, the row is highlighted and a notice appears in the panel and in the tab title.
+- **30 seconds** before a departure, the row is highlighted and a notice appears in the panel and in the tab title. That is the time to open the rally point, check the troops, click **Attack** and wait on the confirm screen.
 - At departure time, the notice says it is time to leave.
 - Alerts **only inform**. They never click, open or send anything. No sound.
 - The tab must stay open for the countdown to work.
