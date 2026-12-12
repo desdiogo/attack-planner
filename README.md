@@ -20,6 +20,7 @@ An attack planner for **Tribal Wars**. You pick the source villages, the troops 
 - [How the calculation works](#how-the-calculation-works)
 - [Fair play](#fair-play)
 - [Languages](#languages)
+- [Troubleshooting](#troubleshooting)
 - [Development](#development)
 
 ## What it does and what it doesn't
@@ -157,6 +158,18 @@ The language is picked like this:
 2. otherwise, Portuguese if the server is the Brazilian one;
 3. otherwise, your browser language;
 4. otherwise, English.
+
+## Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| The panel doesn't open | Check that the quick bar entry has the full link, starts with `javascript:` and has **Open in new tab/window** unchecked. Open the Console (F12) and look for messages starting with `[Attack Planner]`. |
+| The troops are not loaded | Reading the troops of many villages uses the **Troops overview**, which needs a **Premium Account**. Without it, only the current village is listed: type its troops in the row. If you have Premium, check that the selected group has villages. |
+| The countdown stopped or is late | The tab must stay open and visible enough for the browser to run it. Some browsers slow down timers in background tabs. Click the tab to bring it back; the countdown always follows the server clock, so it catches up. |
+| The rally point didn't open pre-filled | Check that the target coordinate is right and that the village has troops in the row. If the game changed the rally point address, open an issue with the server and world. |
+| The arrival time doesn't match the rally point | Compare the arrival shown on the rally point confirm screen with the plan. A difference of up to one second can come from rounding. A bigger difference means a speed the script doesn't know about (e.g. paladin items): open an issue with both times, the units and the coordinates. |
+| A departure shows as **Missed** | The departure time has already passed, so that village can no longer arrive on time. Change the arrival time or exclude the village. |
+| The old link keeps loading the previous version | `@main` is cached. Use the link with the commit hash or the version tag. |
 
 ## Development
 

@@ -20,6 +20,7 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 - [Como o cálculo funciona](#como-o-cálculo-funciona)
 - [Jogo limpo](#jogo-limpo)
 - [Idiomas](#idiomas)
+- [Problemas comuns](#problemas-comuns)
 - [Desenvolvimento](#desenvolvimento)
 
 ## O que o script faz e o que não faz
@@ -157,6 +158,18 @@ O idioma é escolhido assim:
 2. senão, português se o servidor for o brasileiro;
 3. senão, o idioma do navegador;
 4. senão, inglês.
+
+## Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| O painel não abre | Confira se o item da barra de acesso rápido tem o link completo, começa com `javascript:` e está com **Abrir em nova aba/janela** desmarcado. Abra o Console (F12) e procure mensagens que começam com `[Attack Planner]`. |
+| As tropas não são carregadas | Para ler as tropas de várias aldeias, o script usa a **visualização de Tropas**, que exige **Conta Premium**. Sem ela, só a aldeia atual aparece: digite as tropas dela na linha. Se você tem Premium, confira se o grupo selecionado tem aldeias. |
+| O cronômetro parou ou atrasou | A aba precisa ficar aberta para o navegador rodar o cronômetro. Alguns navegadores deixam os timers mais lentos em abas em segundo plano. Clique na aba para voltar a ela; o cronômetro sempre segue o relógio do servidor, então ele se acerta. |
+| A praça não abriu preenchida | Confira se a coordenada do alvo está certa e se a aldeia tem tropas na linha. Se o jogo mudou o endereço da praça de reunião, abra uma issue com o servidor e o mundo. |
+| O horário de chegada não bate com a praça | Compare a chegada mostrada na tela de confirmação da praça com a do plano. Uma diferença de até um segundo pode vir do arredondamento. Uma diferença maior indica uma velocidade que o script não conhece (por exemplo, itens do paladino): abra uma issue com os dois horários, as unidades e as coordenadas. |
+| Uma saída aparece como **Perdida** | O horário de saída já passou, então essa aldeia não chega mais no horário. Mude o horário de chegada ou exclua a aldeia. |
+| O link antigo continua carregando a versão anterior | O `@main` fica em cache. Use o link com o hash do commit ou com a tag de versão. |
 
 ## Desenvolvimento
 
