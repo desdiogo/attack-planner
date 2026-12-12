@@ -34,8 +34,8 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 
 **Não faz:**
 - Não envia nada sozinho. Você clica em **Atacar** e **Confirmar** na tela do jogo.
-- Não clica, não abre a praça, não abre abas e não recarrega a página por conta própria.
-- Não tem botão de "enviar todos". Um clique abre uma praça.
+- Não clica, não abre a praça de reunião, não abre abas e não recarrega a página por conta própria.
+- Não tem botão de "enviar todos". Um clique abre uma praça de reunião.
 - Não usa Pontos Premium.
 - Não toca sons.
 
@@ -68,7 +68,7 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 2. Informe a coordenada do alvo e o **horário de chegada** (horário do servidor).
 3. Confira as aldeias e as tropas. Use **Full ofensivo**, **Full defensivo**, **Tudo** ou **Personalizado** e ajuste a reserva.
 4. Clique em **Calcular**. O plano aparece. Nada foi enviado.
-5. Quando o cronômetro de uma aldeia chegar a zero, clique em **Abrir praça** na linha dela e depois em **Atacar** e **Confirmar** no jogo.
+5. Quando o cronômetro de uma aldeia chegar a zero, clique em **Abrir praça de reunião** na linha dela e depois em **Atacar** e **Confirmar** no jogo.
 
 ## O painel, parte por parte
 
@@ -102,7 +102,7 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 
 **Paladino e nobres: quem decide é você.** Eles têm duas caixas próprias, **Enviar paladino** e **Enviar nobres**:
 
-- Marcada: o paladino e os nobres que a aldeia tem em casa entram no ataque e aparecem preenchidos na praça. Desmarcada: ficam em casa.
+- Marcada: o paladino e os nobres que a aldeia tem em casa entram no ataque e aparecem preenchidos na praça de reunião. Desmarcada: ficam em casa.
 - Os atalhos nunca mudam essas duas caixas. Só o seu clique muda.
 - Elas começam **desmarcadas**, para ninguém mandar sem querer na primeira vez. Depois, a sua escolha fica salva como as outras configurações.
 - A reserva também vale para eles. Por exemplo, reserva 1 de nobre deixa um nobre em casa.
@@ -120,7 +120,7 @@ Montado quando você clica em **Calcular**. Ordenado pelo horário de saída:
 | Tempo de viagem | Quanto tempo o ataque leva para chegar. |
 | Saída | Horário do servidor em que você precisa enviar. |
 | Cronômetro | Tempo que falta até a saída. |
-| Abrir praça | Abre a praça de reunião dessa aldeia, preenchida com o alvo e as tropas. |
+| Abrir praça de reunião | Abre a praça de reunião dessa aldeia, preenchida com o alvo e as tropas. |
 
 - **Perdida:** uma saída que já passou fica marcada como perdida. Ela não chega mais no horário.
 - **Saídas próximas:** quando duas saídas ficam a poucos segundos uma da outra, um aviso pede para você abrir as abas antes.
@@ -173,8 +173,8 @@ O idioma é escolhido assim:
 | O painel não abre | Confira se o item da barra de acesso rápido tem o link completo, começa com `javascript:` e está com **Abrir em nova aba/janela** desmarcado. Abra o Console (F12) e procure mensagens que começam com `[Attack Planner]`. |
 | As tropas não são carregadas | Para ler as tropas de várias aldeias, o script usa a **visualização de Tropas**, que exige **Conta Premium**. Sem ela, só a aldeia atual aparece: digite as tropas dela na linha. Se você tem Premium, confira se o grupo selecionado tem aldeias. |
 | O cronômetro parou ou atrasou | A aba precisa ficar aberta para o navegador rodar o cronômetro. Alguns navegadores deixam os timers mais lentos em abas em segundo plano. Clique na aba para voltar a ela; o cronômetro sempre segue o relógio do servidor, então ele se acerta. |
-| A praça não abriu preenchida | Confira se a coordenada do alvo está certa e se a aldeia tem tropas na linha. Se o jogo mudou o endereço da praça de reunião, abra uma issue com o servidor e o mundo. |
-| O horário de chegada não bate com a praça | Compare a chegada mostrada na tela de confirmação da praça com a do plano. Uma diferença de até um segundo pode vir do arredondamento. Uma diferença maior indica uma velocidade que o script não conhece (por exemplo, itens do paladino): abra uma issue com os dois horários, as unidades e as coordenadas. |
+| A praça de reunião não abriu preenchida | Confira se a coordenada do alvo está certa e se a aldeia tem tropas na linha. Se o jogo mudou o endereço da praça de reunião, abra uma issue com o servidor e o mundo. |
+| O horário de chegada não bate com a praça de reunião | Compare a chegada mostrada na tela de confirmação da praça de reunião com a do plano. Uma diferença de até um segundo pode vir do arredondamento. Uma diferença maior indica uma velocidade que o script não conhece (por exemplo, itens do paladino): abra uma issue com os dois horários, as unidades e as coordenadas. |
 | Uma saída aparece como **Perdida** | O horário de saída já passou, então essa aldeia não chega mais no horário. Mude o horário de chegada ou exclua a aldeia. |
 | O link antigo continua carregando a versão anterior | O `@main` fica em cache. Use o link com o hash do commit ou com a tag de versão. |
 

@@ -142,7 +142,7 @@
       travel: 'Tempo de viagem',
       departure: 'Saída',
       countdown: 'Cronômetro',
-      openPlace: 'Abrir praça',
+      openPlace: 'Abrir praça de reunião',
       openPlaceTitle: 'Abre a praça de reunião preenchida. Você clica em Atacar e Confirmar.',
       state_waiting: '',
       state_soon: 'Sair logo',
