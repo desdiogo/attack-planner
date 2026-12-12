@@ -48,7 +48,7 @@ CLAUDE.md           # this file
 5. **World data at most once per hour.** `interface.php` (`get_config`, `get_unit_info`) is requested at most once per hour per world, cached in `localStorage` (failures included, so a failing endpoint is not hammered).
 6. **No external libraries or resources.** No React, Tailwind, CDNs, fonts, sound files or images from outside the game. Only plain DOM/Web APIs (`querySelector`, `fetch`, `DOMParser`, `addEventListener`), not jQuery. The only exceptions are the game's own objects (`game_data`, `UI`, `Timing`, `TribalWars`) and the quick-bar loader line (`$.getScript`), which runs before the script.
 7. **No copied code.** Never copy from unlicensed scripts (Mavionis' Planer, Mass Scavenging, etc.). Reading them to learn how the game works (page structure, parameter names, formulas) is fine. Write every line from scratch with your own structure and names.
-8. **Never include the noble (`snob`)** in a plan, whatever the settings. Noble trains are out of scope (section 12).
+8. **The player decides about the paladin and the nobles.** The paladin (`knight`) and the noble (`snob`) are units like the others: no fixed rule leaves them out, and the script never includes or excludes them on its own. If the player ticks them and the village has them at home, they go in the attack and are pre-filled in the rally point link. If not, they stay home. Only the militia (`militia`) is never listed, because it cannot attack. Noble trains (several nobles timed one after another) are out of scope (section 12).
 9. **Escape page-derived text.** Village and player names, and anything else read from the page, go through `textContent` or `esc()` before reaching HTML.
 10. **Final hosting is the Script Library.** jsDelivr/GitHub are only for testing on ZZ1.
 
@@ -140,9 +140,15 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
 - Shortcuts that fill **every** village (settings only, never send):
   - **Full offensive**: `axe`, `spy`, `light`, `marcher`, `ram`, `catapult`
   - **Full defensive**: `spear`, `sword`, `archer`, `heavy`
-  - **All**: every unit except `snob` and `knight`
+  - **All**: every unit (the paladin/noble boxes keep their own state)
   - **Custom**: the player ticks the units
-- `knight` is never in a shortcut. The player may tick it in **Custom**. `snob` is never available.
+- **Send paladin** and **Send noblemen**: two boxes of their own (`PLAYER_CHOICE_UNITS`).
+  - Shortcuts never change them. They only change when the player clicks them (the paladin/noble column of the **Use** row is the same box).
+  - The choice is saved with the other settings.
+  - Default: **unticked**, so nobody sends them by accident the first time. After that, the player's choice holds.
+- The reserve applies to the paladin and the nobles too (e.g. `snob` reserve 1 keeps one noble home).
+- When the paladin or the noble is the slowest unit of a row, travel time and departure use its speed. With a noble, the attack leaves much earlier.
+- `militia` is never listed.
 - **Reserve per unit**: how many stay home in every village. `sent[u] = max(0, home[u] − reserve[u])` for the ticked units.
 - A village with no troops to send is shown as skipped, with the reason.
 
@@ -175,7 +181,7 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
 - Build derived values from other constants, not from a pre-computed literal: `WORLD_DATA_TTL_MS = SECONDS_PER_HOUR * MS_PER_SECOND`, not `3600000`.
 - Time units are constants too: `MS_PER_SECOND`, `SECONDS_PER_MINUTE`, `SECONDS_PER_HOUR`.
 - Group related constants and add a one-line comment saying **why** the value is what it is (a game rule, a Script Library rule, a UI choice).
-- Fixed lists and maps are constants too: unit codes (`NOBLE_UNIT = 'snob'`, `PALADIN_UNIT = 'knight'`), shortcut unit lists (`TROOP_SHORTCUTS`), fallback unit data.
+- Fixed lists and maps are constants too: unit codes (`MILITIA_UNIT`, `PLAYER_CHOICE_UNITS`, `EXCLUDED_UNITS`), shortcut unit lists (`TROOP_SHORTCUTS`), fallback unit data.
 - Allowed as plain literals: `0`, `1` and `-1` as neutral values or indexes (`i + 1`, `arr.length - 1`, `return 0`), `2` in `x ** 2` / halving, `padStart(2, '0')`-style formatting, and numbers inside i18n strings or CSS in the style block.
 - When in doubt, make it a constant.
 
@@ -193,8 +199,10 @@ Initial constants:
 | `TIMER_TICK_MS` | `250` | Countdown refresh (display only). |
 | `ALERT_LEAD_SECONDS` | `10` | When the "leave soon" notice starts. |
 | `CLOSE_GAP_SECONDS` | `10` | Two departures closer than this get a notice. |
-| `NOBLE_UNIT` | `'snob'` | Never in a plan. |
-| `PALADIN_UNIT` | `'knight'` | Never in a shortcut. |
+| `MILITIA_UNIT` | `'militia'` | Cannot attack, never listed. |
+| `EXCLUDED_UNITS` | `[MILITIA_UNIT]` | Units left out of every plan. |
+| `PALADIN_UNIT` / `NOBLE_UNIT` | `'knight'` / `'snob'` | Units with their own box. |
+| `PLAYER_CHOICE_UNITS` | `[PALADIN_UNIT, NOBLE_UNIT]` | Only the player ticks them; shortcuts never do. Off by default. |
 | `TROOP_SHORTCUTS` | see 6.2 | Units of Full offensive / Full defensive / All. |
 
 Tune them after testing on ZZ1. Keep the README in sync if a visible one changes.
@@ -272,7 +280,10 @@ There is no automated test runner. Test on **ZZ1** (x8), loaded from jsDelivr th
 - [ ] Network tab: requests are ≥ 200 ms apart. `interface.php` at most once per hour.
 - [ ] Running the script twice leaves one panel and one timer.
 - [ ] Both languages render with no missing keys.
-- [ ] Noble is never in a plan.
+- [ ] With the box ticked, the paladin/nobles at home go in the plan and in the rally point link.
+- [ ] With the box unticked, they stay home.
+- [ ] The departure uses the speed of the slowest unit, the noble included.
+- [ ] Shortcuts do not change the paladin/noble boxes, and the boxes are kept after a reload.
 
 Pure calculation functions can be checked in the console with hand-made data before testing on the live page.
 
