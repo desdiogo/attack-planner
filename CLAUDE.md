@@ -146,10 +146,9 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
   - Shortcuts never change them. They only change when the player clicks them (the paladin/noble column of the **Use** row is the same box).
   - The choice is saved with the other settings.
   - Default: **unticked**, so nobody sends them by accident the first time. After that, the player's choice holds.
-- The reserve applies to the paladin and the nobles too (e.g. `snob` reserve 1 keeps one noble home).
 - When the paladin or the noble is the slowest unit of a row, travel time and departure use its speed. With a noble, the attack leaves much earlier.
 - `militia` is never listed.
-- **Reserve per unit**: how many stay home in every village. `sent[u] = max(0, home[u] − reserve[u])` for the ticked units.
+- **No reserve row.** The usual goal is to send everything: a row starts with the troops at home, and the player types other numbers in a village's row to send fewer. `sent[u] = row[u]` for the ticked units.
 - A village with no troops to send is shown as skipped, with the reason.
 
 ### 6.3 Plan
@@ -170,7 +169,7 @@ Assumptions the code relies on until they are checked. When one is confirmed, mo
 
 ### 6.5 Settings
 
-- Persist in `localStorage` under `attackPlanner_v1`: shortcut/units, reserve, language. Wrap every read/write in `try/catch`. Store a `version` field for later migrations.
+- Persist in `localStorage` under `attackPlanner_v1`: shortcut/units, the paladin/noble boxes, language. Wrap every read/write in `try/catch`. Store a `version` field for later migrations.
 - The plan itself (target, arrival, rows) is **not** saved in 1.0.0: a page reload means Calculate again.
 
 ## 7. Constants
@@ -216,7 +215,7 @@ Keep it in **pure functions** (no DOM, no globals), so they can be tested in the
 - `distance(a, b)`
 - `slowestUnit(troops, unitSpeeds)` → unit code or `null`
 - `travelSeconds(distance, minutesPerField)`
-- `troopsToSend(home, reserve, enabledUnits)`
+- `troopsToSend(rowValues, enabledUnits)`
 - `buildPlan(villages, target, arrivalMs, settings, worldData)` → rows sorted by departure, plus skipped villages and close-departure pairs
 - `rallyPointUrl(sourceId, target, troops)`
 

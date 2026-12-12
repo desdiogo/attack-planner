@@ -66,7 +66,7 @@ Planejador de ataques para o **Tribal Wars**. Você escolhe as aldeias de origem
 
 1. Clique no item da barra de acesso rápido. O painel abre no topo da página. Se você estiver na página de informações da aldeia alvo, o alvo já vem preenchido.
 2. Informe a coordenada do alvo e o **horário de chegada** (horário do servidor).
-3. Confira as aldeias e as tropas. Use **Full ofensivo**, **Full defensivo**, **Tudo** ou **Personalizado** e ajuste a reserva.
+3. Confira as aldeias e as tropas. Use **Full ofensivo**, **Full defensivo**, **Tudo** ou **Personalizado**. Para mandar menos tropas de uma aldeia, mude os números na linha dela.
 4. Clique em **Calcular**. O plano aparece. Nada foi enviado.
 5. Quando o cronômetro de uma aldeia chegar a zero, clique em **Abrir praça de reunião** na linha dela e depois em **Atacar** e **Confirmar** no jogo.
 
@@ -95,7 +95,7 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 | **Tudo** | Todas as unidades |
 | **Personalizado** | As unidades que você marcar |
 
-- **Reserva:** quantas unidades de cada tipo ficam em casa em todas as aldeias.
+- Cada linha começa com **todas as tropas em casa**, porque o normal é mandar tudo. Para mandar menos de uma aldeia, digite outros números na linha dela.
 - **Com aríete ou catapulta, o ataque sai mais cedo.** O **Full ofensivo** e o **Tudo** incluem essas unidades, então a aldeia inteira anda na velocidade do aríete. Para mandar só as tropas rápidas, desmarque aríete e catapulta (**Personalizado**) ou planeje à parte.
 - Arqueiros e arqueiros a cavalo só aparecem nos mundos que têm essas unidades.
 - A milícia não ataca, então não aparece na lista.
@@ -105,7 +105,7 @@ Os atalhos preenchem **todas** as aldeias de uma vez:
 - Marcada: o paladino e os nobres que a aldeia tem em casa entram no ataque e aparecem preenchidos na praça de reunião. Desmarcada: ficam em casa.
 - Os atalhos nunca mudam essas duas caixas. Só o seu clique muda.
 - Elas começam **desmarcadas**, para ninguém mandar sem querer na primeira vez. Depois, a sua escolha fica salva como as outras configurações.
-- A reserva também vale para eles. Por exemplo, reserva 1 de nobre deixa um nobre em casa.
+- Para deixar alguns em casa (por exemplo, um nobre), mude o número na linha da aldeia.
 - **Com nobre, o ataque sai bem mais cedo:** o nobre é a unidade mais lenta, então o tempo de viagem dessa aldeia segue a velocidade dele. O mesmo vale para o paladino quando ele é a unidade mais lenta.
 
 ### Plano
@@ -137,7 +137,7 @@ Montado quando você clica em **Calcular**. Ordenado pelo horário de saída:
 
 Para cada aldeia incluída:
 
-1. **Tropas a enviar** = tropas da linha − reserva, só para as unidades marcadas.
+1. **Tropas a enviar** = os números da linha, só para as unidades marcadas.
 2. **Unidade mais lenta:** a unidade com tropas cuja velocidade (minutos por campo) é a maior. Com nobre, é sempre o nobre. Com aríete ou catapulta (e sem nobre), é o aríete ou a catapulta.
 3. **Distância** = `sqrt(dx² + dy²)` entre a aldeia e o alvo.
 4. **Tempo de viagem** = distância × minutos por campo da unidade mais lenta, arredondado para segundos inteiros.

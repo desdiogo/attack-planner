@@ -66,7 +66,7 @@ An attack planner for **Tribal Wars**. You pick the source villages, the troops 
 
 1. Click the quick bar entry. The panel opens at the top of the page. If you are on the target's village info screen, the target is already filled in.
 2. Type the target coordinate and the **arrival time** (server time).
-3. Check the villages and troops. Use **Full offensive**, **Full defensive**, **All** or **Custom**, and set the reserve.
+3. Check the villages and troops. Use **Full offensive**, **Full defensive**, **All** or **Custom**. To send fewer troops from a village, change the numbers in its row.
 4. Click **Calculate**. The plan appears. Nothing has been sent.
 5. When a village's countdown reaches zero, click **Open rally point** on its row, then **Attack** and **Confirm** in the game.
 
@@ -95,7 +95,7 @@ The shortcuts fill **every** village at once:
 | **All** | Every unit |
 | **Custom** | The units you tick |
 
-- **Reserve:** how many of each unit stay home in every village.
+- Each row starts with **all the troops at home**, because the usual goal is to send everything. To send fewer from a village, type other numbers in its row.
 - **With rams or catapults, the attack leaves earlier.** **Full offensive** and **All** include them, so the whole village moves at the ram's speed. To send fast troops on their own, untick rams and catapults (**Custom**) or plan them separately.
 - Archers and mounted archers only appear on worlds that have them.
 - The militia can't attack, so it is not listed.
@@ -105,7 +105,7 @@ The shortcuts fill **every** village at once:
 - Ticked: the paladin and the noblemen a village has at home go in the attack and are pre-filled on the rally point. Unticked: they stay home.
 - The shortcuts never change these two boxes. Only your click does.
 - They start **unticked**, so nobody sends them by accident the first time. After that, your choice is saved like the other settings.
-- The reserve works for them too. For example, a nobleman reserve of 1 keeps one nobleman home.
+- To keep some at home (e.g. one nobleman), change the number in the village's row.
 - **With a nobleman, the attack leaves much earlier:** the nobleman is the slowest unit, so the travel time of that village follows his speed. The same goes for the paladin when he is the slowest unit.
 
 ### Plan
@@ -137,7 +137,7 @@ Built when you click **Calculate**. Sorted by departure time:
 
 For each included village:
 
-1. **Troops to send** = troops in the row − reserve, only for the ticked units.
+1. **Troops to send** = the numbers in the row, only for the ticked units.
 2. **Slowest unit:** the unit with troops whose speed (minutes per field) is the highest. With a nobleman, it is always the nobleman. With rams or catapults (and no nobleman), it is the ram or the catapult.
 3. **Distance** = `sqrt(dx² + dy²)` between the village and the target.
 4. **Travel time** = distance × minutes per field of the slowest unit, rounded to whole seconds.
