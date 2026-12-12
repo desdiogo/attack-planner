@@ -123,8 +123,6 @@
       sendSnob: 'Enviar nobres',
       playerChoiceHelp: 'Só você decide: os atalhos não mudam estas caixas.',
       use: 'Usar',
-      reserve: 'Reserva',
-      reserveHelp: 'Quantas unidades ficam em casa em todas as aldeias.',
       village: 'Aldeia',
       include: 'Incluir',
       reloadTroops: 'Recarregar tropas',
@@ -156,7 +154,7 @@
       skip_noSpeed: '{village} (velocidade de {unit} desconhecida)',
       skip_noCoord: '{village} (coordenada desconhecida)',
       planReady: 'Plano pronto: {count} ataque(s). Nada foi enviado.',
-      noRows: 'Nenhum ataque possível com essas configurações. Confira as aldeias, as tropas e a reserva.',
+      noRows: 'Nenhum ataque possível com essas configurações. Confira as aldeias e as tropas.',
       errorTarget: 'Coordenada do alvo inválida. Use o formato xxx|yyy.',
       errorArrival: 'Data ou hora de chegada inválida.',
       errorWorldData: 'Não foi possível ler as velocidades das unidades do mundo. Tente de novo em uma hora.',
@@ -197,8 +195,6 @@
       sendSnob: 'Send noblemen',
       playerChoiceHelp: 'Your call only: shortcuts never change these boxes.',
       use: 'Use',
-      reserve: 'Reserve',
-      reserveHelp: 'How many stay home in every village.',
       village: 'Village',
       include: 'Include',
       reloadTroops: 'Reload troops',
@@ -230,7 +226,7 @@
       skip_noSpeed: '{village} (unknown speed of {unit})',
       skip_noCoord: '{village} (unknown coordinate)',
       planReady: 'Plan ready: {count} attack(s). Nothing has been sent.',
-      noRows: 'No attack is possible with these settings. Check the villages, troops and reserve.',
+      noRows: 'No attack is possible with these settings. Check the villages and troops.',
       errorTarget: 'Invalid target coordinate. Use the xxx|yyy format.',
       errorArrival: 'Invalid arrival date or time.',
       errorWorldData: 'Could not read the unit speeds of this world. Try again in an hour.',
@@ -315,12 +311,12 @@
       return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2));
     },
 
-    /** Troops that go: row value − reserve, only for the enabled units, only counts > 0. */
-    troopsToSend: function (values, reserve, enabled) {
+    /** Troops that go: the row value, only for the enabled units, only counts > 0. */
+    troopsToSend: function (values, enabled) {
       const out = {};
       Object.keys(values || {}).forEach(function (unit) {
         if (!enabled[unit] || EXCLUDED_UNITS.indexOf(unit) !== -1) return;
-        const count = Math.max(0, Math.floor(Number(values[unit]) || 0) - Math.max(0, Math.floor(Number(reserve[unit]) || 0)));
+        const count = Math.max(0, Math.floor(Number(values[unit]) || 0));
         if (count > 0) out[unit] = count;
       });
       return out;
@@ -352,7 +348,7 @@
      * Rows sorted by departure, plus skipped villages.
      * villages: [{ id, name, coord: {x,y}|null, values: {unit: n}, include }]
      */
-    buildPlan: function (villages, target, arrivalMs, enabled, reserve, speeds) {
+    buildPlan: function (villages, target, arrivalMs, enabled, speeds) {
       const rows = [];
       const skipped = [];
       villages.forEach(function (v) {
@@ -360,7 +356,7 @@
         if (!v.coord) { skipped.push({ village: v, reason: 'noCoord' }); return; }
         const dist = Core.distance(v.coord, target);
         if (!(dist > 0)) { skipped.push({ village: v, reason: 'sameVillage' }); return; }
-        const troops = Core.troopsToSend(v.values, reserve, enabled);
+        const troops = Core.troopsToSend(v.values, enabled);
         const slow = Core.slowestUnit(troops, speeds);
         if (!slow) { skipped.push({ village: v, reason: 'noTroops' }); return; }
         if (slow.missing) { skipped.push({ village: v, reason: 'noSpeed', unit: slow.missing }); return; }
@@ -870,13 +866,11 @@
 
   function defaultSettings(units) {
     const enabled = {};
-    const reserve = {};
     const chosen = shortcutUnits(DEFAULT_SHORTCUT, units);
     units.forEach(function (u) {
       enabled[u] = chosen.indexOf(u) !== -1;
-      reserve[u] = 0;
     });
-    return { shortcut: DEFAULT_SHORTCUT, enabled: enabled, reserve: reserve };
+    return { shortcut: DEFAULT_SHORTCUT, enabled: enabled };
   }
 
   // Saved values are untrusted (older versions, other worlds, hand edits).
@@ -885,7 +879,6 @@
     if (SHORTCUT_KEYS.indexOf(saved.shortcut) !== -1) base.shortcut = saved.shortcut;
     Object.keys(base.enabled).forEach(function (u) {
       if (saved.enabled && u in saved.enabled) base.enabled[u] = !!saved.enabled[u];
-      if (saved.reserve && u in saved.reserve) base.reserve[u] = Math.max(0, Math.floor(Number(saved.reserve[u]) || 0));
     });
     return base;
   }
@@ -1067,7 +1060,7 @@
       s.message = null;
       App.render();
       WorldData.speeds().then(function (speeds) {
-        const plan = Core.buildPlan(s.villages, target, arrivalMs, s.settings.enabled, s.settings.reserve, speeds);
+        const plan = Core.buildPlan(s.villages, target, arrivalMs, s.settings.enabled, speeds);
         const now = Clock.now();
         plan.target = target;
         plan.arrivalMs = arrivalMs;
@@ -1226,11 +1219,6 @@
           return '<td class="ap-center"><input type="checkbox" class="ap-unit-enabled" data-unit="' + esc(u) + '"' +
             (s.settings.enabled[u] ? ' checked' : '') + ' aria-label="' + esc(t('use') + ' ' + unitName(u)) + '"></td>';
         }).join('') + '</tr>';
-      const reserveRow = '<tr><th colspan="2" title="' + esc(t('reserveHelp')) + '">' + esc(t('reserve')) + '</th>' +
-        units.map(function (u) {
-          return '<td class="ap-center"><input type="number" min="0" class="ap-reserve" data-unit="' + esc(u) + '" value="' +
-            esc(s.settings.reserve[u] || 0) + '" aria-label="' + esc(t('reserve') + ' ' + unitName(u)) + '"></td>';
-        }).join('') + '</tr>';
       const rows = s.villages.map(function (v) {
         return '<tr class="' + (v.include ? '' : 'ap-excluded') + '">' +
           '<td class="ap-center"><input type="checkbox" class="ap-include" data-village="' + esc(v.id) + '"' + (v.include ? ' checked' : '') +
@@ -1256,7 +1244,7 @@
         '<div class="ap-muted ap-slow-help">' + esc(t('slowUnitsHelp')) + '</div>' +
         (choices ? '<div class="ap-choices">' + choices + ' <span class="ap-muted">' + esc(t('playerChoiceHelp')) + '</span></div>' : '') +
         '<div class="ap-scroll" tabindex="0"><table class="vis ap-table ap-villages"><thead>' + head + '</thead><tbody>' +
-          useRow + reserveRow + rows +
+          useRow + rows +
         '</tbody></table></div>';
     },
 
@@ -1427,12 +1415,6 @@
       });
       on('change', '.ap-unit-enabled', function () {
         if (App.state.units.indexOf(this.dataset.unit) !== -1) App.toggleUnit(this.dataset.unit, this.checked);
-      });
-      on('input', '.ap-reserve', function () {
-        if (App.state.units.indexOf(this.dataset.unit) === -1) return;
-        App.state.settings.reserve[this.dataset.unit] = Math.max(0, Math.floor(Number(this.value) || 0));
-        App.persist();
-        App.invalidatePlan();
       });
       on('change', '.ap-include', function () {
         const v = App.villageById(this.dataset.village);
