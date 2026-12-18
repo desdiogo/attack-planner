@@ -164,10 +164,11 @@ Unit speeds come from the game's world data, so it works on any world speed. The
 | English | `en` |
 
 The language is picked like this:
-1. your choice in the panel's **Language** selector, if you made one;
-2. otherwise, Portuguese if the server is the Brazilian one;
-3. otherwise, your browser language;
-4. otherwise, English.
+1. your choice in the panel's **Language** selector, if you made one (it is saved);
+2. otherwise, Portuguese on the Brazilian server (address ending in `.com.br`);
+3. otherwise, English, on every other server, the beta world ZZ1 included.
+
+You can switch the language any time in the **Language** selector at the top of the panel.
 
 ## Troubleshooting
 

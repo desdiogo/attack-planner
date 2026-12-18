@@ -60,7 +60,7 @@ If a requested change conflicts with these rules, stop and tell the user. Do not
 
 - **All code is in English**: identifiers, comments, commit messages, `console` messages, file names.
 - **The UI is translated** through the i18n layer (section 9). There are no hard-coded user-facing strings in the logic. Every visible text goes through `t('key')`.
-- Default UI language: **pt-BR**. Also shipped: **en**. Docs: English (`README.md`) and pt-BR (`README.pt-BR.md`).
+- UI languages: **pt-BR** (default on `.com.br`) and **en** (default everywhere else). Docs: English (`README.md`) and pt-BR (`README.pt-BR.md`).
 
 ## 5. How the game works (confirm everything on ZZ1)
 
@@ -223,7 +223,7 @@ Keep it in **pure functions** (no DOM, no globals), so they can be tested in the
 
 - One `I18N` object: `{ 'pt-BR': {...}, en: {...} }`, with the same keys in every language.
 - `t(key, params)` with `{name}` placeholders. Fallback chain: selected language → `en` → the key itself.
-- Language detection: a saved user choice first. Otherwise `game_data.locale` / the hostname (`.com.br` → `pt-BR`), then the browser language, else `en`.
+- Language detection: the saved user choice (panel selector) first. Otherwise the hostname: ending in `.com.br` → `pt-BR`, anything else (beta worlds included) → `en`. The game locale and the browser language are not used.
 - The panel has a language selector. Changing it re-renders the panel only (no page reload).
 - Unit names: prefer the game's own localized names when available. Otherwise use the i18n dictionary.
 - To add a language: add one dictionary with **all** keys and a detection rule. Nothing else changes.

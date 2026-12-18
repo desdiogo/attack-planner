@@ -247,6 +247,8 @@
   };
 
   const FALLBACK_LANG = 'en';
+  // Brazilian server: the UI defaults to Portuguese there.
+  const BRAZIL_HOST_PATTERN = /\.com\.br$/i;
   let currentLang = 'pt-BR';
 
   function t(key, params) {
@@ -268,25 +270,13 @@
   }
 
   /**
-   * Saved choice → Portuguese server (locale or .com.br) → browser language → English.
-   * The browser language matters on beta worlds (e.g. ZZ1), whose game locale is English.
+   * The player's saved choice (panel selector) → Portuguese on the Brazilian server
+   * (hostname ending in .com.br) → English everywhere else, beta worlds included.
    */
-  function detectLanguage(saved, gameData, hostname, languages) {
+  function detectLanguage(saved, hostname) {
     if (saved && I18N[saved]) return saved;
-    const locale = String((gameData && gameData.locale) || '').replace('_', '-').toLowerCase();
-    if (locale.indexOf('pt') === 0) return 'pt-BR';
-    if (/\.com\.br$/i.test(hostname || '')) return 'pt-BR';
-    const browser = (languages || []).map(function (l) { return String(l).toLowerCase(); });
-    for (let i = 0; i < browser.length; i++) {
-      if (browser[i].indexOf('pt') === 0) return 'pt-BR';
-      if (browser[i].indexOf('en') === 0) return 'en';
-    }
+    if (BRAZIL_HOST_PATTERN.test(hostname || '')) return 'pt-BR';
     return FALLBACK_LANG;
-  }
-
-  function browserLanguages() {
-    if (typeof navigator === 'undefined') return [];
-    return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
   }
 
   // ---------------------------------------------------------------------------
@@ -932,7 +922,7 @@
     init: function () {
       const saved = Storage.load() || {};
       const s = App.state;
-      currentLang = detectLanguage(saved.lang, gameData, window.location.hostname, browserLanguages());
+      currentLang = detectLanguage(saved.lang, window.location.hostname);
       s.units = plannableUnits();
       s.settings = mergeSettings(defaultSettings(s.units), saved.settings);
       Clock.init();

@@ -164,10 +164,11 @@ As velocidades das unidades vêm dos dados do mundo, então o cálculo funciona 
 | English | `en` |
 
 O idioma é escolhido assim:
-1. a sua escolha no seletor **Idioma** do painel, se você fez uma;
-2. senão, português se o servidor for o brasileiro;
-3. senão, o idioma do navegador;
-4. senão, inglês.
+1. a sua escolha no seletor **Idioma** do painel, se você fez uma (ela fica salva);
+2. senão, português no servidor brasileiro (endereço terminado em `.com.br`);
+3. senão, inglês, em todos os outros servidores, inclusive no mundo beta ZZ1.
+
+Você pode trocar o idioma a qualquer momento no seletor **Idioma**, no topo do painel.
 
 ## Problemas comuns
 
