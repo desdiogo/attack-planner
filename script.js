@@ -101,6 +101,7 @@
 
   const I18N = {
     'pt-BR': {
+      languageName: 'Português (Brasil)',
       language: 'Idioma',
       close: 'Fechar',
       nextDeparture: 'Próxima saída',
@@ -173,6 +174,7 @@
       }
     },
     en: {
+      languageName: 'English',
       language: 'Language',
       close: 'Close',
       nextDeparture: 'Next departure',
@@ -1130,15 +1132,18 @@
     render: function () {
       if (!App.root) return;
       const s = App.state;
+      // Languages in alphabetical order of their own names (English, Português...).
+      const langOptions = Object.keys(I18N).sort(function (a, b) {
+        return I18N[a].languageName.localeCompare(I18N[b].languageName);
+      }).map(function (code) {
+        return '<option value="' + esc(code) + '"' + (code === currentLang ? ' selected' : '') + '>' +
+          esc(I18N[code].languageName) + '</option>';
+      }).join('');
       App.root.innerHTML =
         '<div class="ap-header">' +
           '<h3>' + esc(SCRIPT_NAME) + ' <small>v' + esc(VERSION) + '</small></h3>' +
           '<div>' +
-            '<label>' + esc(t('language')) + ' <select class="ap-lang">' +
-              Object.keys(I18N).map(function (lang) {
-                return '<option value="' + esc(lang) + '"' + (lang === currentLang ? ' selected' : '') + '>' + esc(lang) + '</option>';
-              }).join('') +
-            '</select></label>' +
+            '<label>' + esc(t('language')) + ' <select class="ap-lang">' + langOptions + '</select></label> ' +
             '<a href="#" class="ap-close" title="' + esc(t('close')) + '" aria-label="' + esc(t('close')) + '">×</a>' +
           '</div>' +
         '</div>' +
